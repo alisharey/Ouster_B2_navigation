@@ -1,0 +1,27 @@
+cmd_vel_to_b2_sport:
+  ros__parameters:
+    input_cmd_topic: /cmd_vel_safe
+    sport_request_topic: /api/sport/request
+    enable_topic: /b2_nav/enable
+    estop_topic: /b2_nav/e_stop
+    status_topic: /b2_nav/status
+
+    start_enabled: false
+
+    publish_rate_hz: 50.0
+    cmd_timeout_sec: 0.25
+    stop_republish_sec: 0.20
+
+    max_vx: 0.40
+    min_vx: -0.20
+    max_vy: 0.25
+    min_vy: -0.25
+    max_wz: 0.50
+    min_wz: -0.50
+
+    max_ax: 0.30
+    max_ay: 0.25
+    max_awz: 0.50
+
+    deadband_v: 0.02
+    deadband_w: 0.03

@@ -1,0 +1,39 @@
+ouster_self_filter:
+  ros__parameters:
+    input_topic: /ouster/points
+    output_topic: /ouster/points_filtered
+    obstacle_output_topic: /ouster/points_obstacles
+
+    # Official Unitree B2 base_link -> lidar_link mount location.
+    base_to_sensor_x: 0.34218
+    base_to_sensor_y: 0.0
+    base_to_sensor_z: 0.17851
+    base_to_sensor_roll: 0.0
+    base_to_sensor_pitch: 0.0
+    base_to_sensor_yaw: 0.0
+
+    # SDK XYZ is already expressed in os_sensor.
+    sensor_to_lidar_x: 0.0
+    sensor_to_lidar_y: 0.0
+    sensor_to_lidar_z: 0.0
+    sensor_to_lidar_yaw: 0.0
+
+    self_min_x: -0.60
+    self_max_x: 0.20
+    self_min_y: -0.42
+    self_max_y: 0.42
+    self_min_z: -0.10
+    self_max_z: 0.35
+
+    # Keep the complete non-self cloud for costmap ray clearing. Publish a
+    # second marking cloud using the RANSAC floor calibration from this map.
+    map_height_filter_enabled: true
+    height_filter_frame: map
+    map_floor_plane_x_slope: -0.04165260
+    map_floor_plane_y_slope: -0.01407286
+    map_floor_plane_z_intercept: -0.70871855
+    min_height_above_map_floor: 0.30
+    max_height_above_map_floor: 0.90
+    tf_lookup_timeout_sec: 0.10
+
+    log_period_sec: 5.0

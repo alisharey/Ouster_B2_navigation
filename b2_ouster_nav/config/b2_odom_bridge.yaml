@@ -1,0 +1,18 @@
+sportmodestate_to_odom:
+  ros__parameters:
+    sportmodestate_topic: /sportmodestate
+    odom_topic: /odom
+    odom_frame: odom
+    base_frame: base_link
+    publish_tf: true
+    use_msg_stamp: false
+
+    # Nav2 is planar. Keep roll, pitch, and z out of odom->base_link unless
+    # another localization stack owns a full 3D base frame.
+    project_to_2d: true
+    position_z: 0.0
+
+    pose_covariance_xy: 0.05
+    pose_covariance_yaw: 0.05
+    twist_covariance_xy: 0.10
+    twist_covariance_yaw: 0.10

@@ -1,0 +1,39 @@
+# ROS/colcon output
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv*/
+
+# Generated runtimes
+tools/noVNC/
+tools/websockify/
+lidar/.ouster_sdk_site/
+
+# Sensor recordings and generated maps
+lidar/data/**
+!lidar/data/.gitkeep
+*.osf
+*.ply
+*.pcap
+
+# Runtime state
+*.log
+*.pid
+current_live_slam.env
+active_map.env
+
+# Captured sensor/TF diagnostics
+*-metadata.json
+frames_*.gv
+frames_*.pdf
+
+# Editor and OS files
+.idea/
+.vscode/
+*~
+.DS_Store
